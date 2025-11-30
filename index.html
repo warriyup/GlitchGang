@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>GlitchGang: Архив Секретов</title></head>
+<body style="background:#000;color:#0f0;font-family:monospace;text-align:center;padding:50px;">
+  <h1>🔓 СЕКРЕТ РАСКРЫТ</h1>
+  <p id="code"></p>
+  <p>Этот фрагмент был удалён в патче v2.31.0.<br>
+     Его кодовое имя: <span id="slug"></span></p>
+  <hr>
+  <p>🔔 Подпишись на <a href="https://youtube.com/@GlitchGang" style="color:#ff0">GlitchGang</a>,<br>
+     чтобы не пропустить следующий секрет.</p>
+
+  <script>
+    const url = new URL(window.location);
+    const vid = url.searchParams.get("vid") || "UNKNOWN";
+    const slug = vid.replace(/[^a-z0-9]/g, "_");
+    document.getElementById("code").innerText = `Видео-ID: ${vid}`;
+    document.getElementById("slug").innerText = slug;
+    // Можно добавить аналитику: fetch("https://api.countapi.xyz/hit/glitchgang/visits");
+  </script>
+</body>
+</html>
